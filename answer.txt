@@ -1,0 +1,108 @@
+Exercise 1: Using fork()
+
+Code:
+
+#include <stdio.h>
+#include <unistd.h>
+
+int main() {
+    pid_t pid = fork();
+
+    if (pid == 0) {
+        printf("This is the child process. PID: %d\n", getpid());
+    } else if (pid > 0) {
+        printf("This is the parent process. PID: %d\n", getpid());
+    } else {
+        printf("Fork failed!\n");
+    }
+
+    return 0;
+}
+
+Explanation:
+fork() creates a new process called the child process. The original process is the parent process. getpid() prints the ID of each process.
+
+Exercise 2: Starting Processes in the Background
+
+Commands:
+sleep 300 &
+jobs
+
+Explanation:
+The sleep command runs for 300 seconds. The & operator runs it in the background. The jobs command shows the background processes.
+
+Exercise 3: Stopping Processes
+
+Commands:
+ps aux | grep sleep
+kill <PID>
+ps aux | grep sleep
+
+Explanation:
+ps aux shows running processes. grep sleep searches for the sleep process. kill stops the process using its PID.
+
+Exercise 4: Pausing and Resuming a Process
+
+Commands:
+kill -STOP <PID>
+kill -CONT <PID>
+
+Explanation:
+kill -STOP pauses a process, and kill -CONT resumes it.
+
+Exercise 5: Role of the Linker
+
+File 1: file1.c
+
+#include <stdio.h>
+
+void hello() {
+    printf("Yasmin\n");
+}
+
+File 2: file2.c
+
+void hello();
+
+int main() {
+    hello();
+    return 0;
+}
+
+Compile:
+gcc file1.c file2.c -o output_program
+
+Run:
+./output_program
+
+Explanation:
+The linker connects the two files together. It connects the hello() function in file1.c with the main() function in file2.c and creates one executable program.
+
+Exercise 6: Role of the Loader
+
+Code: simple_program.c
+
+#include <stdio.h>
+
+int main() {
+    printf("This is a simple program.\n");
+    return 0;
+}
+
+Compile:
+gcc simple_program.c -o simple_program
+
+Check libraries:
+ldd simple_program
+
+Run:
+./simple_program
+
+Explanation:
+The loader loads the program into memory so it can run. The ldd command shows the shared libraries used by the program, such as libc.so.6 and linux-vdso.so.1.
+
+Role of the Linker:
+The linker combines object files and connects functions between them to create an executable file.
+
+Role of the Loader:
+The loader loads the executable file into memory and prepares it to run.
